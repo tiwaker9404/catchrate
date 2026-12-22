@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>95% caught, not ready</title>
+<meta name="claude:search" content="A demo of catchrate, a tool that says how strong the proof is that an agent catches what human reviewers catch. Shows a back-test on real public complaints split by product, a calculator for your own numbers, and how the answers held up in later months.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b15);--ink:light-dark(#24101f,#f8edf4);--soft:light-dark(#6a5164,#c9b2c2);--line:light-dark(#e3d5de,#47303f);--band:light-dark(#4a1942,#3a1234);--tint:light-dark(#f7e9f1,#2a1526);--hot:light-dark(#d63a26,#ff8472);--fine:light-dark(#4a1942,#e6a9d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section>div,header>div{max-width:1080px;margin:auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:44px 0 52px}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.04;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:balance}
+p{max-width:66ch;margin:0 0 14px}
+section{padding:52px 0 0}section:last-of-type{padding-bottom:56px}
+#chart{margin:30px 0 0;--lo:60}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid #ffffff38}
+.row b{display:block;font-weight:600;font-size:18px;line-height:1.25}.row small{font-size:15px;opacity:.85}
+.track{position:relative;height:54px;margin-right:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:26px;height:2px;background:#ffffff38}
+.track i{position:absolute;top:21px;height:12px;background:#ffffff70;border-radius:6px}
+.track s{position:absolute;top:0;bottom:0;width:2px;background:#ff9b8a;left:75%}
+.track u,.key u{width:20px;height:20px;border-radius:50%;background:#fff;text-decoration:none}
+.track u{position:absolute;top:17px;margin-left:-10px}
+.track em,.key em{width:16px;height:16px;background:#ff9b8a;transform:rotate(45deg)}
+.track em{position:absolute;top:19px;margin-left:-8px;outline:2px solid var(--band)}
+.axis{position:relative;height:24px;font-size:15px;margin-right:22px}.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:15px}.key span{display:flex;align-items:center;gap:10px}
+.key i{width:34px;height:12px;background:#ffffff70;border-radius:6px}.key s{width:2px;height:22px;background:#ff9b8a}
+#calc{background:var(--tint);padding:24px;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px;align-items:center}
+label{display:block;font-weight:600;margin-bottom:12px}
+input{display:block;font:inherit;font-size:18px;width:100%;min-height:44px;margin-top:4px;padding:6px 12px;border:2px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink)}
+input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#answer b{display:block;font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:800;margin-bottom:8px}#answer p{margin:0}
+.bad{color:var(--hot)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:22px 0}
+.pair h3{margin:0 0 10px;font-size:20px}
+.pair div div{margin-bottom:12px}.pair span{display:block}.pair .b{display:flex;height:16px;background:var(--tint);margin-top:4px}
+.pair .g{background:var(--fine)}.pair .r{background:var(--hot)}
+.foot{color:var(--soft);font-size:15px;margin-top:26px}a{color:inherit}
+@media(max-width:640px){body{font-size:16px}.row{grid-template-columns:1fr;gap:2px}#calc,.pair{grid-template-columns:1fr}#calc{padding:18px}.axisrow span.x{display:none}}
+</style></head><body>
+<header><div>
+<h1>95% caught, and still not ready</h1>
+<p>Before an agent takes over a review job, it gets tested on old cases. I gave a simple stand-in agent one month of real complaints to a large US bank. Of the 529 the bank paid out on, the agent would have flagged 503. Split by product, that good average hides a weak spot.</p>
+<div id="chart"></div>
+<div class="key"><span><u></u>Caught in the test month, June 2026</span><span><i></i>True rates that still fit</span><span><em></em>Caught in the next three months</span><span><s></s>90% target</span></div>
+</div></header>
+
+<section><div>
+<h2>The warning was there in June</h2>
+<p>Money transfers had only 26 paid cases. Catching 23 of them fits a true rate anywhere from 73% to 97%, so catchrate said “not proven”. Over the next three months the agent caught 60 of 78, or 77%. Checking accounts and credit cards were marked proven, and both stayed above 90%.</p>
+<p>The useful answer isn't yes or no for the whole agent. Let it start where it's proven, keep people on the rest, and keep counting.</p>
+</div></section>
+
+<section><div>
+<h2>Try your own numbers</h2>
+<div id="calc"><div>
+<label>Cases the reviewers acted on<input id="acted" type="number" min="1" max="5000" value="26" inputmode="numeric"></label>
+<label>Of those, how many the agent caught<input id="caught" type="number" min="0" max="5000" value="23" inputmode="numeric"></label>
+<label>Target, in percent<input id="target" type="number" min="50" max="99" value="90" inputmode="numeric"></label>
+</div><div id="answer" aria-live="polite"></div></div>
+</div></section>
+
+<section><div>
+<h2>Asking for proof avoids bad approvals, but it takes longer</h2>
+<p>I repeated the test on real complaints to 12 companies, for 136 decisions. Each one approved or held back the agent for one product after a back-test, and was judged on the three months that followed. The agent held 90% in 106 of them.</p>
+<div class="pair" id="pair"></div>
+<p>After one month, the proven product that fell short had caught 78 of 81. Over the later months it caught 89%. That can be bad luck, because the proof allows about one wrong answer in 20, or the cases can change. Either way, the check has to keep running after go-live.</p>
+</div></section>
+
+<section><div>
+<h2>What this doesn't show</h2>
+<p>The agent is a lookup table I built, not AI, and none of these companies uses it. It is cautious: it sends about three quarters of complaints to a person, so it would save little work. The point is the test, which works the same for any agent.</p>
+<p>“Paid out” means the company closed the complaint with monetary relief. That is a real decision, but it can include goodwill payments, and it doesn't prove fault. The 136 decisions overlap, because the same company appears in several months.</p>
+<p class="foot">Built by Ashwin. Data: <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>, 232,283 closed complaints from May 2025 to September 2026. Complaints about credit reports are left out. The bank also had 3 paid mortgage cases and 1 debt collection case in June. The agent caught none of them.</p>
+</div></section>
+<script>
+{
+const rows=/*ROWS*/[];
+const $=i=>document.getElementById(i),at=p=>Math.max(0,(p*100-60)/40*100),pc=p=>Math.round(p*100)+'%';
+$('chart').innerHTML=rows.map(r=>`<div class="row"><div><b>${r.name}</b><small>${r.caught} of ${r.acted} caught: ${r.verdict}</small></div><div class="track" role="img" aria-label="${pc(r.rate)} in June, could be ${pc(r.floor)} to ${pc(r.top)}, then ${pc(r.later)}"><s></s><i style="left:${at(r.floor)}%;width:${at(r.top)-at(r.floor)}%"></i><u style="left:${at(r.rate)}%"></u><em style="left:${at(r.later)}%"></em></div></div>`).join('')
+ +'<div class="row axisrow"><span class="x"></span><div class="axis"><span style="left:0">60%</span><span style="left:50%">80%</span><span style="left:75%">90%</span><span style="left:100%">100%</span></div></div>';
+
+// Same math as catchrate/proof.py
+const lg=[0];const fact=n=>{for(let i=lg.length;i<=n;i++)lg[i]=lg[i-1]+Math.log(i);return lg[n]};
+const atMost=(k,n,p)=>{if(k>=n||p<=0)return 1;if(k<0||p>=1)return 0;let t=0;for(let i=0;i<=k;i++)t+=Math.exp(fact(n)-fact(i)-fact(n-i)+i*Math.log(p)+(n-i)*Math.log(1-p));return Math.min(1,t)};
+const miss=(k,n,c)=>{let a=0,b=1;for(let i=0;i<40;i++){const m=(a+b)/2;if(atMost(k,n,m)>c)a=m;else b=m}return(a+b)/2};
+const floor=(c,n)=>c===0?0:1-miss(n-c,n,.05),ceil=(c,n)=>c===n?1:1-miss(n-c-1,n,.95);
+const needed=(c,n,t)=>{const r=c/n;if(r<=t)return null;for(let m=n;m<=5000;m+=Math.ceil(m/50))if(floor(Math.floor(r*m+1e-9),m)>=t)return m;return null};
+function answer(){
+  const n=Math.round(+$('acted').value),c=Math.round(+$('caught').value),t=+$('target').value/100;
+  if(!(n>=1&&n<=5000&&c>=0&&c<=n&&t>=.5&&t<=.99)){$('answer').innerHTML='<p>Enter up to 5,000 cases, a number caught that is no larger, and a target from 50 to 99.</p>';return}
+  const lo=floor(c,n),hi=ceil(c,n),ok=lo>=t,bad=hi<t,m=ok||bad?null:needed(c,n,t);
+  $('answer').innerHTML=`<b class="${ok?'':'bad'}">${ok?'Proven':bad?'Below target':'Not proven'}</b><p>It caught ${(c/n*100).toFixed(0)}%. The true rate could be as low as ${(lo*100).toFixed(0)}% or as high as ${(hi*100).toFixed(0)}%. ${ok?'Even the low end meets the target.':bad?'Even the high end misses the target.':m?`If it keeps this rate, about ${m-n} more ${m-n===1?"case":"cases"} would prove it.`:'It is not above the target so far, so more of the same won’t prove it.'}</p>`;
+}
+const ids=['acted','caught','target'];
+ids.forEach(i=>$(i).addEventListener('input',()=>{answer();window.claude?.hot?.snapshot?.(()=>ids.map(k=>$(k).value))}));
+const start=d=>{if(Array.isArray(d))ids.forEach((k,j)=>{if(d[j]!=null)$(k).value=d[j]});answer()};
+answer();window.claude?.hot?.ready?.(start);
+
+const part=(name,s)=>`<div><span>${name}: ${s[0]} approved, <strong>${s[1]} fell short later</strong></span><div class="b"><div class="g" style="width:${(s[0]-s[1])/136*100}%;margin:0"></div><div class="r" style="width:${s[1]/136*100}%;margin:0"></div></div><span>${s[2]} of the 106 good ones approved</span></div>`;
+$('pair').innerHTML=/*SCORES*/[].map(([h,a,b])=>`<div><h3>${h}</h3>${part('Rate of 90% or more',a)}${part('Proven',b)}</div>`).join('');
+}
+</script></body></html>
